@@ -599,6 +599,37 @@
       ]
     },
     {
+      "type": "com.sun.glass.ui.win.WinCommonDialogs",
+      "jniAccessible": true,
+      "methods": [
+        {
+          "name": "_initIDs",
+          "parameterTypes": []
+        },
+        {
+          "name": "_showFileChooser",
+          "parameterTypes": [
+            "long",
+            "java.lang.String",
+            "java.lang.String",
+            "java.lang.String",
+            "int",
+            "boolean",
+            "com.sun.glass.ui.CommonDialogs$ExtensionFilter[]",
+            "int"
+          ]
+        },
+        {
+          "name": "_showFolderChooser",
+          "parameterTypes": [
+            "long",
+            "java.lang.String",
+            "java.lang.String"
+          ]
+        }
+      ]
+    },
+    {
       "type": "com.sun.glass.ui.win.WinApplication"
     },
     {

@@ -61,6 +61,17 @@ else:
     missing_callbacks = [method for method in required_callbacks if method not in text_ranges[0].get("methods", [])]
     if missing_callbacks:
         issues.append(f"missing Windows text accessibility JNI callbacks: {missing_callbacks}")
+common_dialogs = [entry for entry in metadata["reflection"] if entry["type"] == "com.sun.glass.ui.win.WinCommonDialogs"]
+common_dialog_methods = {
+    ("_initIDs", ()),
+    ("_showFileChooser", ("long", "java.lang.String", "java.lang.String", "java.lang.String", "int", "boolean", "com.sun.glass.ui.CommonDialogs$ExtensionFilter[]", "int")),
+    ("_showFolderChooser", ("long", "java.lang.String", "java.lang.String")),
+}
+if len(common_dialogs) != 1 or not common_dialogs[0].get("jniAccessible") or any(
+    {"name": name, "parameterTypes": list(parameters)} not in common_dialogs[0].get("methods", [])
+    for name, parameters in common_dialog_methods
+):
+    issues.append("Missing Windows common dialog JNI registration")
 toolkit = [entry for entry in metadata["reflection"] if entry["type"] == "com.sun.javafx.tk.quantum.QuantumToolkit"]
 if len(toolkit) != 1 or {"name": "<init>", "parameterTypes": []} not in toolkit[0].get("methods", []):
     issues.append("the dynamically loaded JavaFX toolkit constructor is not registered")
